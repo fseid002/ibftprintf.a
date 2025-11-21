@@ -1,0 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   prt_unsigned.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fseid <fseid@student.42warsaw.pl>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/26 23:04:20 by fseid             #+#    #+#             */
+/*   Updated: 2025/10/26 23:20:21 by fseid            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+
+static size_t	u_digits(unsigned int n)
+{
+	size_t	digits;
+
+	digits = 0;
+	if (n == 0)
+		return (1);
+	while (n != 0)
+	{
+		n /= 10;
+		digits += 1;
+	}
+	return (digits);
+}
+
+void	put_unsigned(unsigned int nbr)
+{
+	static char	digits[] = "0123456789";
+
+	if (nbr > 9)
+		put_unsigned(nbr / 10);
+	write(STDOUT_FILENO, &digits[nbr % 10], 1);
+}
+
+int	prt_unsigned(unsigned int nbr)
+{
+	put_unsigned(nbr);
+	return (u_digits(nbr));
+}
